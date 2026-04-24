@@ -1,0 +1,157 @@
+/* ===== PDF Diff Body ===== */
+.pdf-diff-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  border: 1px solid var(--slate-200);
+  border-radius: 0 0 14px 14px;
+  overflow: hidden;
+  background: var(--slate-200);
+  box-shadow: var(--shadow-md);
+}
+
+.pdf-column {
+  background: var(--slate-100);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ===== Individual Page ===== */
+.pdf-page {
+  background: var(--white);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.pdf-page-num {
+  padding: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--slate-400);
+  background: var(--slate-100);
+  border-bottom: 1px solid var(--slate-200);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.pdf-page-container {
+  position: relative;
+  line-height: 0; /* prevent extra space below canvas */
+}
+
+.pdf-page-container canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ===== Highlight Layer ===== */
+.highlight-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hl {
+  position: absolute;
+  border-radius: 2px;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.hl-delete {
+  background: rgba(239, 68, 68, 0.38);
+  outline: 1.5px solid rgba(220, 38, 38, 0.85);
+}
+
+.hl-insert {
+  background: rgba(16, 185, 129, 0.36);
+  outline: 1.5px solid rgba(5, 150, 105, 0.85);
+}
+
+.hl-replace {
+  background: rgba(59, 130, 246, 0.38);
+  outline: 1.5px solid rgba(37, 99, 235, 0.85);
+}
+
+
+/* ===== Loading State ===== */
+.pdf-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 64px 24px;
+  font-size: 15px;
+  color: var(--slate-500);
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: 0 0 14px 14px;
+  box-shadow: var(--shadow-md);
+}
+
+.pdf-loading .btn-spinner {
+  border-color: rgba(100, 116, 139, 0.3);
+  border-top-color: var(--blue-500);
+}
+
+/* ===== Error State ===== */
+.pdf-error {
+  padding: 32px 24px;
+  text-align: center;
+  font-size: 14px;
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 0 0 14px 14px;
+  box-shadow: var(--shadow-md);
+}
+
+/* ===== Toolbar additions ===== */
+.pdf-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pdf-legend {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  color: var(--slate-500);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-swatch {
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.swatch-delete {
+  background: rgba(239, 68, 68, 0.35);
+  border-bottom: 2px solid rgba(239, 68, 68, 0.7);
+}
+
+.swatch-insert {
+  background: rgba(16, 185, 129, 0.3);
+  border-bottom: 2px solid rgba(16, 185, 129, 0.7);
+}
+
+.swatch-replace {
+  background: rgba(59, 130, 246, 0.3);
+  border-bottom: 2px solid rgba(37, 99, 235, 0.8);
+}

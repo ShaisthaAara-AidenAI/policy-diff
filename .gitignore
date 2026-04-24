@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# Node (if frontend exists)
+node_modules/
+dist/
+build/
+
+# IDE / OS
+.vscode/
+.idea/
+*.log
+.DS_Store
+
+# Environment variables
+.env
+
+# Claude / local configs
+.claude/
